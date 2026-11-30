@@ -1,7 +1,6 @@
 <?php
 
-include 'classroom-data.php';
-
+require_once 'classroom-data.php';
 
 ?>
 
@@ -9,34 +8,40 @@ include 'classroom-data.php';
 <html lang="hu">
 <head>
     <meta charset="UTF-8">
-    <title>Osztálynapló</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Iskolanévsor</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" ></script>
 </head>
 <body>
 
-    <h1>Osztálynapló</h1>
+<main class="container">
+    <h1>Iskolanévsor</h1>
 
-    <select id="country">
+    <label for="class">Osztály kiválasztása</label>
+    <select id="class">
+        <option value="">Válassz osztályt</option>
 
-        <option value="">
-            Válassz osztályt
-        </option>
-
-        <?php foreach ((DATA['classes']) as $class): ?>
-
-            <option value="<?= $class ?>">
-                <?= $class ?>
+        <?php foreach (DATA['classes'] as $class): ?>
+            <option value="<?= htmlspecialchars($class, ENT_QUOTES, 'UTF-8') ?>">
+                <?= htmlspecialchars($class, ENT_QUOTES, 'UTF-8') ?>
             </option>
-
         <?php endforeach; ?>
-
-        <?php
-            
-        ?>
-
     </select>
-    <br>
 
-    <script src="app.js"></script>
+    <nav class="menu" aria-label="Névsor menü">
+        <button type="button" id="show-all">
+            Összes tanuló
+        </button>
+
+        <button type="button" id="show-class">
+            Osztály névsora
+        </button>
+    </nav>
+
+    <p id="status" role="status" aria-live="polite"></p>
+    <div id="students"></div>
+</main>
 
 </body>
 </html>
