@@ -45,7 +45,7 @@ const DATA = [
     ],
     'firstnames' => [
         'men' => ['Ottó', 'Pál', 'Elek', 'Simon', 'Ödön', 'Kálmán', 'Áron', 'Elemér', 'Szilárd', 'Csaba'],
-        'women' => ['Anna', 'Virág', 'Nóra', 'Zita', 'Ella', 'Viola', 'Emma', 'Áron', 'Mónika', 'Dóra', 'Blanka',
+        'women' => ['Anna', 'Virág', 'Nóra', 'Zita', 'Ella', 'Viola', 'Emma', 'Mónika', 'Dóra', 'Blanka',
             'Piroska', 'Lenke', 'Mercédesz', 'Olga', 'Rita',]
     ],
     'classes' => [

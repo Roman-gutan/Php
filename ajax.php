@@ -1,34 +1,86 @@
 <?php
 
-require 'getdata.php';
+require_once 'classroom-data.php';
 
-if (session_status() !== PHP_SESSION_ACTIVE) {
-    session_start();
+session_start();
+
+if (!isset($_SESSION['school'])) {
+
+    $students = [];
+    $grades = [];
+
+    foreach (DATA['classes'] as $class) {
+
+        $count = rand(10, 15);
+        for ($i = 0; $i < $count; $i++) {
+
+            $isBoy = rand(0, 1);
+
+            $lastname = DATA['lastnames'][array_rand(DATA['lastnames'])];
+
+            if ($isBoy) {
+                $firstname = DATA['firstnames']['men'][array_rand(DATA['firstnames']['men'])];
+                $gender = 'Fiú';
+            } else {
+                $firstname = DATA['firstnames']['women'][array_rand(DATA['firstnames']['women'])];
+                $gender = 'Lány';
+            }
+
+            $students[] = [
+                'lastname' => $lastname,
+                'firstname' => $firstname,
+                'class' => $class,
+                'gender' => $gender
+            ];
+
+            foreach($students as $student){
+
+                $jegy = rand(1,5);
+
+                $a = rand(0,7);
+
+                $sub1 = DATA['subjects'][$a];
+                $sub2 = DATA['subjects'][$a];
+                $sub3 = DATA['subjects'][$a];
+                $sub4 = DATA['subjects'][$a];
+                $sub5 = DATA['subjects'][$a];
+
+                $grades[] = [
+                    'sub1' => $subject1,
+                    'grade1' => $grade,
+                    'sub2' => $subject2,
+                    'grade2' => $grade,
+                    'sub3' => $subject3,
+                    'grade3' => $grade,
+                    'sub4' => $subject4,
+                    'grade4' => $grade,
+                    'sub5' => $subject5,
+                    'grade5' => $grade
+                ];
+
+            }
+        }
+    }
+
+    $_SESSION['school'] = $students;
 }
 
-header('Content-Type: application/json; charset=utf-8');
+$students = $_SESSION['school'];
 
-$class = $_GET['class'] ?? '';
-$students = getStudents();
+$action = $_GET['action'] ?? '';
 
-if ($class === 'all') {
-    echo json_encode($students, JSON_UNESCAPED_UNICODE);
-    exit;
-}
+if ($action == 'class') {
 
-if (!in_array($class, DATA['classes'], true)) {
-    http_response_code(400);
+    $class = $_GET['class'] ?? '';
 
-    echo json_encode(
-        ['error' => 'Érvénytelen osztály.'],
-        JSON_UNESCAPED_UNICODE
+    $filtered = array_filter(
+        $students,
+        fn($s) => $s['class'] === $class
     );
-    exit;
+
+    echo json_encode(array_values($filtered));
 }
 
-$classStudents = array_values(array_filter(
-    $students,
-    static fn (array $student): bool => $student['class'] === $class
-));
-
-echo json_encode($classStudents, JSON_UNESCAPED_UNICODE);
+if ($action == 'all') {
+    echo json_encode($students);
+}
